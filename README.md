@@ -28,4 +28,17 @@ Once a day, the Canary workflow (`.github/workflows/canary.yml`) checks the page
 
 Pushes to `master` run the tests, then GitHub Actions deploys the Lambda, rebuilds the database, and uploads `www/` to `s3://andrewmacheret.com/projects/vta-tracker` (see `.github/workflows/deploy.yml`). To redeploy without a code change, use "Run workflow" on the Actions tab.
 
-The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable.
+The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable, and reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+
+The API's `$default` stage is limited to 20 requests a second with bursts of 40. That and its CORS settings aren't in git.
+
+## Run your own copy
+
+Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting, the deploy workflow and the Lambda. Specific to this project:
+
+- A private S3 bucket for the database, named in `DB_BUCKET` at the top of the deploy workflow.
+- Function `VTATracker`: Python 3.14 on x86_64. Its execution role needs `AWSLambdaBasicExecutionRole` and `s3:GetObject` and `s3:PutObject` on `<db bucket>/*`.
+- An HTTP API whose CORS settings allow `GET` from your page's origin and `http://localhost:8000`.
+- EventBridge rule `VTATrackerRefresh`, `cron(0 12 * * ? *)` in UTC, sending `{"refresh": true}`.
+- The deploy role also needs `lambda:InvokeFunction`, since the workflow rebuilds the database.
+- Change the API URL in `www/index.js` and `www/healthcheck/index.html`.
