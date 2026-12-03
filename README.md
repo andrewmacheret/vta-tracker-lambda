@@ -4,7 +4,7 @@
 
 Shows where [VTA](https://www.vta.org/) buses and light rail trains should be right now. It reads VTA's published timetable ([GTFS](https://gtfs.vta.org/)) and estimates each vehicle's position between its last stop and its next stop. These are timetable estimates, not live GPS.
 
-See it running at [andrewmacheret.com/projects/vta-tracker](https://andrewmacheret.com/projects/vta-tracker/).
+See it running at [andrewmacheret.com/projects/vta-tracker](https://andrewmacheret.com/projects/vta-tracker).
 
 ## How it works
 
