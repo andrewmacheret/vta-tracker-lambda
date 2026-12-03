@@ -15,7 +15,7 @@
 <script>
 // The page loads Leaflet from unpkg, so the page check covers it
 healthcheck([
-  { name: 'Page', url: '../', assets: true, contains: 'VTA tracker' },
+  { name: 'Page', url: '/projects/vta-tracker/', assets: true, contains: 'VTA tracker' },
   { name: 'VTA tracker API', url: 'https://vta-tracker.andrewmacheret.com/healthcheck', healthcheck: true },
   { name: 'OpenStreetMap tiles', url: 'https://tile.openstreetmap.org/0/0/0.png', image: true }
 ]);
